@@ -826,65 +826,36 @@ initClickToPlayVideo("journey-overview-section", "journey-overview-video");
   });
 })();
 
-// Chatbase widget embed (site-wide) — deferred until scroll or click; persists for session
-(function initChatbase() {
-  const config = window.SITE_CONFIG || {};
-  const host = window.location.hostname;
-  const allowed = config.chatbaseAllowedHosts;
-  if (Array.isArray(allowed) && allowed.length && !allowed.includes(host)) {
-    console.warn(
-      `[Chatbase] Host "${host}" may need to be added to the Chatbase dashboard allowlist.`,
-      allowed
-    );
-  }
-
-  const sessionKey = "drny-chatbase-loaded";
+// Pathfinder chat widget (site-wide) — deferred until scroll or click; persists for session
+// Replaces Chatbase. Loaded from Brandible's preview Worker until a later rename, if any.
+(function initPathfinder() {
+  const sessionKey = "drny-pathfinder-loaded";
   let loaded = false;
 
-  const loadChatbase = () => {
+  const loadPathfinder = () => {
     if (loaded) return;
     loaded = true;
     sessionStorage.setItem(sessionKey, "1");
     window.removeEventListener("scroll", onScroll);
-    document.removeEventListener("click", loadChatbase, true);
-
-    if (typeof window.chatbase === "function" && window.chatbase("getState") === "initialized") {
-      return;
-    }
-
-    window.chatbase =
-      window.chatbase ||
-      function (...args) {
-        window.chatbase.q = window.chatbase.q || [];
-        window.chatbase.q.push(args);
-      };
-
-    window.chatbase = new Proxy(window.chatbase, {
-      get(target, prop) {
-        if (prop === "q") return target.q;
-        return (...args) => target(prop, ...args);
-      }
-    });
-
-    const script = document.createElement("script");
-    script.src = "https://www.chatbase.co/embed.min.js";
-    script.id = "TMOu-Vsbt3FrIw11bhSL2";
-    script.domain = "www.chatbase.co";
-    document.body.appendChild(script);
+    document.removeEventListener("click", loadPathfinder, true);
+    const s = document.createElement("script");
+    s.src = "https://drnader-chat-preview.brandiblemg.workers.dev/widget.js";
+    s.defer = true;
+    document.body.appendChild(s);
   };
 
   const onScroll = () => {
     if (window.scrollY >= 300) {
-      loadChatbase();
+      loadPathfinder();
     }
   };
 
   if (sessionStorage.getItem(sessionKey) === "1" || window.scrollY >= 300) {
-    loadChatbase();
+    loadPathfinder();
     return;
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  document.addEventListener("click", loadChatbase, true);
+  document.addEventListener("click", loadPathfinder, true);
 })();
 

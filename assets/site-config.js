@@ -11,16 +11,5 @@ window.SITE_CONFIG = {
   gaMeasurementId: "",
 
   // B-21: Google Search Console — paste verification content string when Google provides it; leave "" to skip
-  googleSiteVerification: "",
-
-  // B-19: Add these hosts in Chatbase dashboard → bot settings → allowed domains
-  chatbaseAllowedHosts: [
-    "consultdrnader.com",
-    "www.consultdrnader.com",
-    "consultdryoussef.com",
-    "www.consultdryoussef.com",
-    "drny.netlify.app",
-    "localhost",
-    "127.0.0.1",
-  ],
+  googleSiteVerification: ""
 };
