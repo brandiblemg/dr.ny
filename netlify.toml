@@ -12,7 +12,7 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.chatbase.co https://assets.calendly.com https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://calendly.com https://www.chatbase.co; connect-src 'self' https://www.google-analytics.com https://www.chatbase.co https://api.chatbase.co"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://drnader-chat-preview.brandiblemg.workers.dev https://challenges.cloudflare.com https://assets.calendly.com https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://calendly.com https://challenges.cloudflare.com; connect-src 'self' https://www.google-analytics.com https://drnader-chat-preview.brandiblemg.workers.dev https://challenges.cloudflare.com"
 
 [[headers]]
   for = "/assets/*"
@@ -33,3 +33,15 @@
   for = "/sitemap.xml"
   [headers.values]
     Content-Type = "application/xml; charset=utf-8"
+
+# Override the /assets/* immutable cache for the site-wide JS bundle.
+# main.js is not fingerprint-hashed; after a chatbot swap, browsers must revalidate it.
+[[headers]]
+  for = "/assets/js/main.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/site-config.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
